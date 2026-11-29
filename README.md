@@ -1,32 +1,55 @@
-# React + TypeScript + Vite
+# Mise — Recipe Planner & Meal Prep
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Підсумковий SPA-застосунок для планування харчування, пошуку кулінарних рецептів та ведення власної кулінарної книги.
 
-Currently, two official plugins are available:
+## Предметна область
+**№4 — Recipe Planner**:
+- Каталог рецептів з пошуком, фільтрацією за категоріями й кухнями світу, сортуванням та пагінацією.
+- Детальна сторінка рецепту з інгредієнтами, покроковою інструкцією, додаванням до тижневого плану та схожими стравами.
+- Тижневий планувальник меню (Понеділок–Неділя, Сніданок/Обід/Вечеря).
+- Власні рецепти з CRUD-операціями та оптимістичними оновленнями.
+- Обране та інтерактивний список покупок.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Технологічний стек
+- **React 19** + **TypeScript** + **Vite**
+- **React Router v7** (`HashRouter`, lazy-loaded routes, query-param sync)
+- **TanStack Query v5** (server state, caching, dependent queries, prefetching, optimistic mutations)
+- **Zustand v5** (`persist` middleware для client/UI state)
+- **React Hook Form + Zod** (валідація форм)
+- **SCSS + BEM** + CSS Custom Properties (світла й темна тема)
 
-## React Compiler
+## Інструкція запуску
+```bash
+# 1. Встановити залежності
+npm install
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+# 2. Запустити dev-сервер
+npm run dev
 
-## Expanding the Oxlint configuration
+# 3. Перевірити типи та лінтер
+npm run lint
+npx tsc -b
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+# 4. Зібрати production build
+npm run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Архітектура проєкту (Feature-first)
+```text
+src/
+├── app/        # Провайдери, роутинг, layout, глобальні SCSS-теми та змінні
+├── features/   # Функціональні модулі (recipe-catalog, recipe-details, meal-planner, favorites, theme-toggle, planner-state)
+├── entities/   # Доменні моделі, мапери DTO -> UI, Repository та TanStack Query hooks
+└── shared/     # Базовий HTTP-клієнт, утиліти, повторно використовувані UI-компоненти
+```
+
+**Напрямок залежностей:** `app` → `features` → `entities` → `shared`.
+- UI-компоненти не взаємодіють із `fetch` або сирими полями API (`strMeal`, `strIngredient1..20`).
+- Уся HTTP-взаємодія та трансформація DTO ізольована в `RecipeRepository`, `CategoryRepository` та `CustomRecipeRepository`.
+
+## Розподіл Server State та Client State
+- **Server state (TanStack Query):** рецепти (`useRecipesQuery`, `useRecipeDetailsQuery`, `useRelatedRecipesQuery`), категорії та кухні (`useCategoriesQuery`, `useAreasQuery`), а також CRUD для власних рецептів (`useCustomRecipesQuery`, `useCreateCustomRecipeMutation`, `useToggleCustomRecipeMutation`, `useDeleteCustomRecipeMutation` з оптимістичним оновленням).
+- **Client / UI state (Zustand + `persist`):** обрані рецепти, тижневий план харчування, список покупок, активна тема (`light`/`dark`) та toast-сповіщення.
+
+## Deployed Version
+- GitHub Pages: *додайте посилання після push у ваш GitHub-репозиторій (`https://<username>.github.io/<repo-name>/`)*
