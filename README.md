@@ -52,4 +52,4 @@ src/
 - **Client / UI state (Zustand + `persist`):** обрані рецепти, тижневий план харчування, список покупок, активна тема (`light`/`dark`) та toast-сповіщення.
 
 ## Deployed Version
-- GitHub Pages: *додайте посилання після push у ваш GitHub-репозиторій (`https://<username>.github.io/<repo-name>/`)*
+- GitHub Pages: https://pikard0.github.io/12/
