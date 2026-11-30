@@ -6,12 +6,8 @@ import {
   ShoppingBasket,
 } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import {
-  useRecipeDetailsQuery,
-  useRelatedRecipesQuery,
-} from '@/entities/recipe/api/recipeQueries';
+import { useRecipeDetailsQuery } from '@/entities/recipe/api/recipeQueries';
 import { usePlannerStore } from '@/features/planner-state/model/usePlannerStore';
-import { RecipeCard } from '@/features/recipe-catalog/ui/RecipeCard';
 import { Badge } from '@/shared/ui/Badge/Badge';
 import { Button } from '@/shared/ui/Button/Button';
 import { StateFeedback } from '@/shared/ui/StateFeedback/StateFeedback';
@@ -29,11 +25,6 @@ export default function RecipeDetailsPage() {
     error,
     refetch,
   } = useRecipeDetailsQuery(id);
-
-  const {
-    data: relatedRecipes = [],
-    isLoading: isRelatedLoading,
-  } = useRelatedRecipesQuery(recipe?.category, id);
 
   const isFavorite = usePlannerStore((state) =>
     state.favorites.some((item) => item.id === id)
@@ -182,28 +173,6 @@ export default function RecipeDetailsPage() {
             ))}
           </ol>
         </div>
-      </section>
-
-      <section className="recipe-details__related">
-        <h2 className="recipe-details__section-title">
-          Схожі страви з категорії «{recipe.category}»
-        </h2>
-
-        {isRelatedLoading ? (
-          <StateFeedback variant="loading" title="Підбираємо схожі страви..." />
-        ) : relatedRecipes.length === 0 ? (
-          <StateFeedback
-            variant="empty"
-            title="Схожих страв не знайдено"
-            description="Перегляньте інші категорії у головному каталозі."
-          />
-        ) : (
-          <div className="recipe-details__related-grid">
-            {relatedRecipes.map((item) => (
-              <RecipeCard key={item.id} recipe={item} />
-            ))}
-          </div>
-        )}
       </section>
     </div>
   );

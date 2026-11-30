@@ -13,7 +13,7 @@
 ## Технологічний стек
 - **React 19** + **TypeScript** + **Vite**
 - **React Router v7** (`HashRouter`, lazy-loaded routes, query-param sync)
-- **TanStack Query v5** (server state, caching, dependent queries, prefetching, optimistic mutations)
+- **TanStack Query v5** (server state, caching, mutations)
 - **Zustand v5** (`persist` middleware для client/UI state)
 - **React Hook Form + Zod** (валідація форм)
 - **SCSS + BEM** + CSS Custom Properties (світла й темна тема)
@@ -48,7 +48,7 @@ src/
 - Уся HTTP-взаємодія та трансформація DTO ізольована в `RecipeRepository`, `CategoryRepository` та `CustomRecipeRepository`.
 
 ## Розподіл Server State та Client State
-- **Server state (TanStack Query):** рецепти (`useRecipesQuery`, `useRecipeDetailsQuery`, `useRelatedRecipesQuery`), категорії та кухні (`useCategoriesQuery`, `useAreasQuery`), а також CRUD для власних рецептів (`useCustomRecipesQuery`, `useCreateCustomRecipeMutation`, `useToggleCustomRecipeMutation`, `useDeleteCustomRecipeMutation` з оптимістичним оновленням).
+- **Server state (TanStack Query):** рецепти (`useRecipesQuery`, `useRecipeDetailsQuery`), категорії та кухні (`useCategoriesQuery`, `useAreasQuery`), а також CRUD для власних рецептів (`useCustomRecipesQuery`, `useCreateCustomRecipeMutation`, `useToggleCustomRecipeMutation`, `useDeleteCustomRecipeMutation`).
 - **Client / UI state (Zustand + `persist`):** обрані рецепти, тижневий план харчування, список покупок, активна тема (`light`/`dark`) та toast-сповіщення.
 
 ## Deployed Version

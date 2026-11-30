@@ -1,8 +1,5 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { Heart, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { recipeKeys } from '@/entities/recipe/api/recipeQueries';
-import { RecipeRepository } from '@/entities/recipe/api/recipeRepository';
 import type { RecipeSummary } from '@/entities/recipe/model/types';
 import { usePlannerStore } from '@/features/planner-state/model/usePlannerStore';
 import { Badge } from '@/shared/ui/Badge/Badge';
@@ -13,26 +10,13 @@ interface RecipeCardProps {
 }
 
 export function RecipeCard({ recipe }: RecipeCardProps) {
-  const queryClient = useQueryClient();
   const isFavorite = usePlannerStore((state) =>
     state.favorites.some((item) => item.id === recipe.id)
   );
   const toggleFavorite = usePlannerStore((state) => state.toggleFavorite);
 
-  const handlePrefetch = () => {
-    queryClient.prefetchQuery({
-      queryKey: recipeKeys.detail(recipe.id),
-      queryFn: ({ signal }) => RecipeRepository.getById(recipe.id, signal),
-      staleTime: 1000 * 60 * 5,
-    });
-  };
-
   return (
-    <article
-      className="recipe-card"
-      onMouseEnter={handlePrefetch}
-      onFocus={handlePrefetch}
-    >
+    <article className="recipe-card">
       <div className="recipe-card__media">
         <Link to={`/recipes/${recipe.id}`} className="recipe-card__image-link">
           <img

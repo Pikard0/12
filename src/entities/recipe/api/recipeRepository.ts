@@ -90,23 +90,4 @@ export const RecipeRepository = {
 
     return mapMealDetailDto(meal);
   },
-
-  async getRelatedByCategory(
-    category: string,
-    excludeId: string,
-    signal?: AbortSignal
-  ): Promise<RecipeSummary[]> {
-    const data = await httpGet<MealsListResponseDto<MealSummaryDto>>(
-      `${BASE_URL}/filter.php?c=${encodeURIComponent(category)}`,
-      signal
-    );
-
-    return (data.meals ?? [])
-      .filter((item) => item.idMeal !== excludeId)
-      .slice(0, 4)
-      .map((item) => ({
-        ...mapMealSummaryDto(item),
-        category,
-      }));
-  },
 };
